@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railway Reservation System</title>
+  <style>
+    /* Background setup */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url(data:image/jpeg;base64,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)no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: brightness(0.8);
+    }
+
+    .reservation-form {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .reservation-form h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #0078ff;
+      outline: none;
+      box-shadow: 0 0 5px #0078ff;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn {
+      background-color: #0078ff;
+      color: white;
+    }
+
+    .reset-btn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    @media(max-width: 600px) {
+      .reservation-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form class="reservation-form">
+    <h1>🚆 Railway Reservation Form</h1>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" placeholder="Enter your age" required>
+
+    <label for="gender">Gender</label>
+    <select id="gender" required>
+      <option value="">Select gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+
+    <label for="train">Train Name</label>
+    <input type="text" id="train" placeholder="Enter train name" required>
+
+    <label for="class">Class</label>
+    <select id="class" required>
+      <option value="">Select class</option>
+      <option>Sleeper</option>
+      <option>3rd AC</option>
+      <option>2nd AC</option>
+      <option>1st AC</option>
+    </select>
+
+    <label for="date">Date of Journey</label>
+    <input type="date" id="date" required>
+
+    <label for="from">From Station</label>
+    <input type="text" id="from" placeholder="Starting station" required>
+
+    <label for="to">To Station</label>
+    <input type="text" id="to" placeholder="Destination station" required>
+
+    <div class="btn-group">
+      <button type="submit" class="submit-btn">Book Ticket</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+  </form>
+</body>
+</html>
